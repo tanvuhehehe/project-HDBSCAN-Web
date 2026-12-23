@@ -1,6 +1,300 @@
-﻿@{
+﻿@model RunResponse
+@{
     ViewData["Title"] = "Kết quả HDBSCAN";
+    var h = Model.Hdbscan!;
+    var d = Model.Dbscan!;
+
+    // Bảng màu giống charts.js để màu chấm trong bảng khớp màu trên biểu đồ
+    string[] palette = { "#e8590c", "#1c7ed6", "#2f9e44", "#9c36b5", "#f59f00", "#0ca678", "#d6336c", "#364fc7", "#74b816", "#868e96" };
+    Func<int, string> color = l => l < 0 ? "#adb5bd" : palette[l % palette.Length];
+
+    int clusteredPct = (int)Math.Round(h.ClusteredRatio * 100);
+
+    // Tóm tắt gửi cho biểu đồ so sánh (tên thuộc tính viết đúng như JS đọc)
+    var hSummary = new { n_clusters = h.NClusters, n_noise = h.NNoise, clustered_ratio = h.ClusteredRatio, noise_ratio = h.NoiseRatio };
+    var dSummary = new { n_clusters = d.NClusters, n_noise = d.NNoise, clustered_ratio = d.ClusteredRatio, noise_ratio = d.NoiseRatio };
 }
 
-<h1>Kết quả phân cụm HDBSCAN</h1>
-<p>Trang này sẽ hiển thị danh sách điểm dữ liệu.</p>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+        <h1 class="h3 mb-1">Kết quả phân cụm HDBSCAN</h1>
+        <div class="text-muted">Chạy trên @h.TotalPoints điểm dữ liệu</div>
+    </div>
+    <a class="btn btn-brand" asp-controller="Run" asp-action="Index">Đổi tham số và chạy lại</a>
+</div>
+
+@* ============ MỤC 1: TỔNG QUAN ============ *@
+<h2 class="section-title">1. Tổng quan kết quả</h2>
+<div class="row g-3 mb-3">
+    <div class="col-6 col-md-3"><div class="metric-box"><div class="value">@h.TotalPoints</div>Tổng số điểm</div></div>
+    <div class="col-6 col-md-3"><div class="metric-box"><div class="value">@h.NClusters</div>Số cụm phát hiện</div></div>
+    <div class="col-6 col-md-3"><div class="metric-box"><div class="value">@h.NNoise</div>Số điểm nhiễu</div></div>
+    <div class="col-6 col-md-3"><div class="metric-box"><div class="value">@Fmt.Num(h.TimeMs, 1) ms</div>Thời gian thực thi</div></div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between small mb-1">
+            <span>Được phân cụm: <b>@Fmt.Pct(h.ClusteredRatio)</b></span>
+            <span>Điểm nhiễu: <b>@Fmt.Pct(h.NoiseRatio)</b></span>
+        </div>
+        <div class="progress" style="height:20px">
+            <div class="progress-bar bg-brand" style="width:@clusteredPct%"></div>
+            <div class="progress-bar bg-secondary" style="width:@(100 - clusteredPct)%"></div>
+        </div>
+        <div class="mt-3">
+            <span class="text-muted small me-1">Tham số sử dụng:</span>
+            @foreach (var kv in h.Params)
+            {
+                <span class="badge text-bg-light border me-1">@kv.Key = @kv.Value</span>
+            }
+        </div>
+    </div>
+</div>
+
+@* ============ MỤC 2: THỐNG KÊ TỪNG CỤM ============ *@
+<h2 class="section-title">2. Thống kê từng cụm</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h3 class="h6">Số lượng điểm và tỷ lệ</h3>
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th>Cụm</th><th>Số lượng điểm</th><th>Tỷ lệ</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var s in h.ClusterStats)
+                {
+                    <tr>
+                        <td><span class="dot" style="background:@color(s.Label)"></span>@s.Name</td>
+                        <td>@s.Count</td>
+                        <td>@Fmt.Pct(s.Ratio)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h3 class="h6">Đặc trưng dữ liệu (trung bình, min, max, độ lệch chuẩn)</h3>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Cụm</th>
+                        <th>TB X</th>
+                        <th>TB Y</th>
+                        <th>Min X</th>
+                        <th>Max X</th>
+                        <th>Min Y</th>
+                        <th>Max Y</th>
+                        <th>Std X</th>
+                        <th>Std Y</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in h.ClusterStats)
+                    {
+                        <tr>
+                            <td><span class="dot" style="background:@color(s.Label)"></span>@s.Name</td>
+                            <td>@Fmt.Num(s.MeanX)</td>
+                            <td>@Fmt.Num(s.MeanY)</td>
+                            <td>@Fmt.Num(s.MinX)</td>
+                            <td>@Fmt.Num(s.MaxX)</td>
+                            <td>@Fmt.Num(s.MinY)</td>
+                            <td>@Fmt.Num(s.MaxY)</td>
+                            <td>@Fmt.Num(s.StdX)</td>
+                            <td>@Fmt.Num(s.StdY)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* ============ MỤC 3 (MỚI): TRỰC QUAN HÓA ============ *@
+<h2 class="section-title">3. Trực quan hóa kết quả HDBSCAN</h2>
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="h6">Scatter Plot: kết quả phân cụm</h3>
+                <canvas id="hScatter"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="h6">Bar Chart: số điểm của từng cụm</h3>
+                <canvas id="hBar"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+<h2 class="section-title">4. Cây phân cấp HDBSCAN*</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h3 class="h6">Hierarchy Tree – quá trình hợp nhất các điểm dữ liệu</h3>
+        <p class="text-muted small">
+            Trục ngang: các điểm dữ liệu. Trục dọc: ngưỡng khoảng cách ε.
+        </p>
+        <canvas id="hHierarchy"></canvas>
+    </div>
+</div>
+<div class="card mb-3">
+    <div class="card-body">
+        <h3 class="h6">Khám phá phân cụm theo ngưỡng ε</h3>
+
+        <div class="d-flex justify-content-between mb-2">
+            <label for="epsilonSlider">Ngưỡng Epsilon</label>
+            <strong id="epsilonValue">0.00</strong>
+        </div>
+
+        <input type="range" id="epsilonSlider"
+               class="form-range" min="0" max="5"
+               step="0.01" value="0.60">
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-4">
+                <div class="metric-box">
+                    <div class="value" id="epsilonClusters">0</div>
+                    Số cụm
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-box">
+                    <div class="value" id="epsilonPoints">0</div>
+                    Điểm thuộc cụm
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-box">
+                    <div class="value" id="epsilonNoise">0</div>
+                    Điểm nhiễu
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h6 mt-4">Phân cụm tại ngưỡng ε đang chọn</h3>
+        <canvas id="epsilonScatter"></canvas>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h3 class="h6">Khám phá phân cụm theo ngưỡng ε</h3>
+
+        <div class="d-flex justify-content-between mb-2">
+            <label for="epsilonSlider">Ngưỡng Epsilon</label>
+            <strong id="epsilonValue">0.00</strong>
+        </div>
+
+        <input type="range" id="epsilonSlider"
+               class="form-range" min="0" max="1"
+               step="0.01" value="0">
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-4">
+                <div class="metric-box">
+                    <div class="value" id="epsilonClusters">0</div>
+                    Số cụm
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-box">
+                    <div class="value" id="epsilonPoints">0</div>
+                    Điểm thuộc cụm
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-box">
+                    <div class="value" id="epsilonNoise">0</div>
+                    Điểm nhiễu
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h6 mt-4">Scatter Plot tại ngưỡng ε</h3>
+        <canvas id="epsilonScatter"></canvas>
+    </div>
+</div>
+
+@* ============ MỤC 5: SO SÁNH ============ *@
+<h2 class="section-title">5. So sánh HDBSCAN và DBSCAN</h2>
+<div class="row g-3 mb-3">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="h6">Bảng so sánh</h3>
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Tiêu chí</th><th>HDBSCAN</th><th>DBSCAN</th></tr></thead>
+                    <tbody>
+                        <tr><td>Số cụm tìm được</td><td>@h.NClusters</td><td>@d.NClusters</td></tr>
+                        <tr><td>Số điểm Noise</td><td>@h.NNoise</td><td>@d.NNoise</td></tr>
+                        <tr><td>Tỷ lệ Noise</td><td>@Fmt.Pct(h.NoiseRatio)</td><td>@Fmt.Pct(d.NoiseRatio)</td></tr>
+                        <tr><td>Tỷ lệ điểm được phân cụm</td><td>@Fmt.Pct(h.ClusteredRatio)</td><td>@Fmt.Pct(d.ClusteredRatio)</td></tr>
+                        <tr><td>Thời gian thực thi</td><td>@Fmt.Num(h.TimeMs, 1) ms</td><td>@Fmt.Num(d.TimeMs, 1) ms</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="h6">Biểu đồ so sánh hai thuật toán</h3>
+                <canvas id="cmpChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="h6">HDBSCAN</h3>
+                <canvas id="cmpH"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="h6">DBSCAN</h3>
+                <canvas id="cmpD"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+<p class="text-muted small">
+    Hai scatter plot dùng cùng bộ dữ liệu, cùng hệ tọa độ và cùng bảng màu. Nhãn cụm của DBSCAN được đánh số theo cụm HDBSCAN
+    trùng nhiều điểm nhất để màu dễ đối chiếu (chỉ đổi tên nhãn, không đổi kết quả).
+</p>
+
+@section Scripts {
+    <script>
+        var hPoints = @Json.Serialize(h.Points);
+        var dPoints = @Json.Serialize(d.Points);
+        var hStats = @Json.Serialize(h.ClusterStats);
+        var hSummary = @Json.Serialize(hSummary);
+        var dSummary = @Json.Serialize(dSummary);
+        var bounds = getBounds(hPoints);
+        var hierarchy = @Json.Serialize(Model.Hierarchy);
+        var coreDistance = @Json.Serialize(Model.CoreDistance);
+        var hierarchy = @Json.Serialize(Model.Hierarchy);
+        var coreDistance = @Json.Serialize(Model.CoreDistance);
+        var mst = @Json.Serialize(Model.Mst);
+        // Mục 3
+        drawScatter('hScatter', hPoints, bounds);
+        drawBar('hBar', hStats);
+        drawHierarchy('hHierarchy', hierarchy);
+
+        // Mục 5
+        drawCompare('cmpChart', hSummary, dSummary);
+        drawScatter('cmpH', hPoints, bounds);
+        drawScatter('cmpD', dPoints, bounds);
+
+    </script>
+}

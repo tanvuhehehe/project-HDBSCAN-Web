@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Private_HTV\\web\\HdbscanWeb\\HdbscanWeb\\HdbscanWeb.csproj",
+      "projectUniqueName": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\HdbscanWeb.csproj",
       "projectName": "HdbscanWeb",
-      "projectPath": "D:\\Private_HTV\\web\\HdbscanWeb\\HdbscanWeb\\HdbscanWeb.csproj",
+      "projectPath": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\HdbscanWeb.csproj",
       "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
-      "outputPath": "D:\\Private_HTV\\web\\HdbscanWeb\\HdbscanWeb\\obj\\",
+      "outputPath": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

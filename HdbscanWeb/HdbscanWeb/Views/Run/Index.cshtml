@@ -1,6 +1,56 @@
-﻿@{
+﻿@model RunViewModel
+@{
     ViewData["Title"] = "Thực thi thuật toán";
 }
 
 <h1>Thực thi thuật toán</h1>
-<p>Trang này sẽ hiển thị danh sách điểm dữ liệu.</p>
+<p>Dataset hiện có <b>@ViewBag.PointCount</b> điểm.</p>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-controller="Run" asp-action="Execute" method="post">
+    <h2>HDBSCAN</h2>
+    <p>
+        <label asp-for="Hdbscan.MinClusterSize">min_cluster_size</label>
+        <input type="number" asp-for="Hdbscan.MinClusterSize" />
+    </p>
+    <p>
+        <label asp-for="Hdbscan.MinSamples">min_samples</label>
+        <input type="number" asp-for="Hdbscan.MinSamples" />
+    </p>
+    <p>
+        <label asp-for="Hdbscan.Metric">metric</label>
+        <select asp-for="Hdbscan.Metric">
+            <option value="euclidean">euclidean</option>
+            <option value="manhattan">manhattan</option>
+            <option value="chebyshev">chebyshev</option>
+        </select>
+    </p>
+    <p>
+        <label asp-for="Hdbscan.ClusterSelectionMethod">cluster_selection_method</label>
+        <select asp-for="Hdbscan.ClusterSelectionMethod">
+            <option value="eom">eom</option>
+            <option value="leaf">leaf</option>
+        </select>
+    </p>
+
+    <h2>DBSCAN</h2>
+    <p>
+        <label asp-for="Dbscan.Eps">eps</label>
+        <input type="number" step="any" asp-for="Dbscan.Eps" />
+    </p>
+    <p>
+        <label asp-for="Dbscan.MinSamples">min_samples</label>
+        <input type="number" asp-for="Dbscan.MinSamples" />
+    </p>
+    <p>
+        <label asp-for="Dbscan.Metric">metric</label>
+        <select asp-for="Dbscan.Metric">
+            <option value="euclidean">euclidean</option>
+            <option value="manhattan">manhattan</option>
+            <option value="chebyshev">chebyshev</option>
+        </select>
+    </p>
+
+    <button type="submit">Chạy HDBSCAN và DBSCAN</button>
+</form>

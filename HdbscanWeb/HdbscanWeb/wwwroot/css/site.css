@@ -58,3 +58,73 @@ body {
 .table thead th {
     background-color: #fff4e6;
 }
+/* Màu chủ đạo: trắng kết hợp đỏ/cam */
+.app-navbar {
+    background-color: #e8590c;
+}
+
+    .app-navbar .navbar-brand,
+    .app-navbar .nav-link {
+        color: #fff;
+    }
+
+.btn-brand {
+    background-color: #e8590c;
+    border-color: #e8590c;
+    color: #fff;
+}
+
+    .btn-brand:hover {
+        background-color: #d9480f;
+        border-color: #d9480f;
+        color: #fff;
+    }
+
+.bg-brand {
+    background-color: #e8590c !important;
+}
+
+/* Trang kết quả */
+.section-title {
+    border-left: 5px solid #e8590c;
+    padding-left: 10px;
+    margin: 32px 0 16px;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.card {
+    border: 1px solid #f1f3f5;
+    border-top: 3px solid #e8590c;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.metric-box {
+    background: #fff4e6;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+    .metric-box .value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #e8590c;
+    }
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #fff4e6;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #fff9f2;
+}
