@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HdbscanWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+39540806de6d63cfb3b60cf6b88e6b41786f50a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1dccda7d8d54cd6e8425f94089964b7a5e9892ef")]
 [assembly: System.Reflection.AssemblyProductAttribute("HdbscanWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HdbscanWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

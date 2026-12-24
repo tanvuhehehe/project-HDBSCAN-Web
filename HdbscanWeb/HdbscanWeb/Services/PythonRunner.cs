@@ -16,8 +16,16 @@ public class PythonRunner
         _scriptPath = Path.Combine(env.ContentRootPath, "PythonAlgo", "run_clustering.py");
     }
 
-    public async Task<RunResponse> RunAsync(List<DataPoint> points, HdbscanConfig h, DbscanConfig d)
+    public async Task<RunResponse> RunAsync(List<DataPoint> points, HdbscanConfig h, DbscanConfig d, SweepConfig sw)
     {
+        // Danh sách các mức mpts cần quét: From, From+Step, ... đến To
+        var mptsValues = new List<int>();
+        int step = Math.Max(1, sw.Step); // phòng bước nhảy <= 0 làm vòng lặp không dừng
+        for (int m = sw.From; m <= sw.To; m += step)
+        {
+            mptsValues.Add(m);
+        }
+
         // 1) Đóng gói dữ liệu thành JSON
         var request = new
         {
@@ -29,7 +37,8 @@ public class PythonRunner
                 metric = h.Metric,
                 cluster_selection_method = h.ClusterSelectionMethod
             },
-            dbscan = new { eps = d.Eps, min_samples = d.MinSamples, metric = d.Metric }
+            dbscan = new { eps = d.Eps, min_samples = d.MinSamples, metric = d.Metric },
+            sweep = new { mpts_values = mptsValues }
         };
         string inputJson = JsonSerializer.Serialize(request);
 

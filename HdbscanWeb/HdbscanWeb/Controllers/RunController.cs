@@ -42,7 +42,7 @@ public class RunController : Controller
             return View("Index", model);
 
         _state.Config = model;
-        var response = await _runner.RunAsync(_data.GetAll(), model.Hdbscan, model.Dbscan);
+        var response = await _runner.RunAsync(_data.GetAll(), model.Hdbscan, model.Dbscan, model.Sweep);
 
         if (!response.Ok)
         {

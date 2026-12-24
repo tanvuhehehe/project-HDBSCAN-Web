@@ -3,24 +3,56 @@
   "WorkspaceRootPath": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\result\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\result\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\pythonalgo\\hdbscan_core.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\pythonalgo\\hdbscan_core.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\models\\results.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\models\\results.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\wwwroot\\js\\charts.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\wwwroot\\js\\charts.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\data\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\data\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\models\\results.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\models\\results.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\services\\datasetservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\services\\datasetservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\controllers\\runcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\controllers\\runcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\result\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\result\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\pythonalgo\\run_clustering.py||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\pythonalgo\\run_clustering.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\pythonalgo\\hdbscan_core.py||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\pythonalgo\\hdbscan_core.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\run\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\run\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\services\\pythonrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\services\\pythonrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\models\\configs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\models\\configs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\controllers\\resultcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -31,24 +63,8 @@
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\models\\datapoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\models\\configs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\models\\configs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\services\\experimentstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\services\\experimentstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\services\\datasetservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\services\\datasetservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\services\\pythonrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\services\\pythonrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\data\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\data\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -67,10 +83,6 @@
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\wwwroot\\favicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\wwwroot\\favicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
     },
@@ -79,20 +91,8 @@
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\controllers\\runcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\controllers\\runcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\views\\run\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|solutionrelative:hdbscanweb\\views\\run\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F0B10E46-8335-8AB9-A11D-83B05CE5AB30}|HdbscanWeb\\HdbscanWeb.csproj|d:\\github\\project-hdbscan-web\\hdbscanweb\\hdbscanweb\\wwwroot\\js\\charts.js||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -122,7 +122,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -130,55 +130,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Results.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Results.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Models\\Results.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Results.cs",
-              "RelativeToolTip": "HdbscanWeb\\Models\\Results.cs",
-              "ViewState": "AgIAAE0AAAAAAAAAAAA1wGwAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:19:25.81Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "DataPoint.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\DataPoint.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Models\\DataPoint.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\DataPoint.cs",
-              "RelativeToolTip": "HdbscanWeb\\Models\\DataPoint.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T03:06:04.171Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "run_clustering.py",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\PythonAlgo\\run_clustering.py",
-              "RelativeDocumentMoniker": "HdbscanWeb\\PythonAlgo\\run_clustering.py",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\PythonAlgo\\run_clustering.py",
-              "RelativeToolTip": "HdbscanWeb\\PythonAlgo\\run_clustering.py",
-              "ViewState": "AgIAAGwAAAAAAAAAAAAAAIEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-12-23T04:10:12.701Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "hdbscan_core.py",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\PythonAlgo\\hdbscan_core.py",
               "RelativeDocumentMoniker": "HdbscanWeb\\PythonAlgo\\hdbscan_core.py",
               "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\PythonAlgo\\hdbscan_core.py",
               "RelativeToolTip": "HdbscanWeb\\PythonAlgo\\hdbscan_core.py",
-              "ViewState": "AgIAAEgBAAAAAAAAAAAYwF4BAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGEBAAAAAAAAAAAAAHYBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
               "WhenOpened": "2026-12-23T04:10:06.241Z",
               "EditorCaption": "",
@@ -186,16 +144,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
+              "Title": "DatasetService.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\DatasetService.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Services\\DatasetService.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\DatasetService.cs",
+              "RelativeToolTip": "HdbscanWeb\\Services\\DatasetService.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAmwEcAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T03:13:01.872Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Results.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Results.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Models\\Results.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Results.cs",
+              "RelativeToolTip": "HdbscanWeb\\Models\\Results.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAA8wFMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:19:25.81Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DataController.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\DataController.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Controllers\\DataController.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\DataController.cs",
+              "RelativeToolTip": "HdbscanWeb\\Controllers\\DataController.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAiwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:47:25.672Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Result\\Index.cshtml",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Result\\Index.cshtml",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Result\\Index.cshtml",
-              "RelativeToolTip": "HdbscanWeb\\Views\\Result\\Index.cshtml",
-              "ViewState": "AgIAABkBAAAAAAAAAAAnwBwBAAAxAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Data\\Index.cshtml",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Data\\Index.cshtml",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Data\\Index.cshtml",
+              "RelativeToolTip": "HdbscanWeb\\Views\\Data\\Index.cshtml",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAiwHAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-23T02:57:10.781Z",
-              "EditorCaption": "",
+              "WhenOpened": "2026-12-23T02:52:38.793Z",
               "OwnerCaption": "%2"
             },
             {
@@ -206,15 +202,105 @@
               "RelativeDocumentMoniker": "HdbscanWeb\\wwwroot\\js\\charts.js",
               "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\js\\charts.js",
               "RelativeToolTip": "HdbscanWeb\\wwwroot\\js\\charts.js",
-              "ViewState": "AgIAAIIBAAAAAAAAAAAYwJIBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAALgBAAAAAAAAAAAmwMsBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-23T04:41:29.798Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "HdbscanWeb\\wwwroot\\css\\site.css",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "HdbscanWeb\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-23T03:05:28.894Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RunController.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\RunController.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Controllers\\RunController.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\RunController.cs",
+              "RelativeToolTip": "HdbscanWeb\\Controllers\\RunController.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAqwC4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:55:46.214Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "run_clustering.py",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\PythonAlgo\\run_clustering.py",
+              "RelativeDocumentMoniker": "HdbscanWeb\\PythonAlgo\\run_clustering.py",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\PythonAlgo\\run_clustering.py",
+              "RelativeToolTip": "HdbscanWeb\\PythonAlgo\\run_clustering.py",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAiwKgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-12-23T04:10:12.701Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Run\\Index.cshtml",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Run\\Index.cshtml",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Run\\Index.cshtml",
+              "RelativeToolTip": "HdbscanWeb\\Views\\Run\\Index.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAswE0AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-23T03:02:04.032Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PythonRunner.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\PythonRunner.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Services\\PythonRunner.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\PythonRunner.cs",
+              "RelativeToolTip": "HdbscanWeb\\Services\\PythonRunner.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAswGkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:20:23.376Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Result\\Index.cshtml",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Result\\Index.cshtml",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Result\\Index.cshtml",
+              "RelativeToolTip": "HdbscanWeb\\Views\\Result\\Index.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-23T02:57:10.781Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Configs.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Configs.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Models\\Configs.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Configs.cs",
+              "RelativeToolTip": "HdbscanWeb\\Models\\Configs.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAywCAAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:19:03.882Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
               "Title": "ResultController.cs",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\ResultController.cs",
               "RelativeDocumentMoniker": "HdbscanWeb\\Controllers\\ResultController.cs",
@@ -223,54 +309,24 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:56:51.623Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Configs.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Configs.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Models\\Configs.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\Configs.cs",
-              "RelativeToolTip": "HdbscanWeb\\Models\\Configs.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 14,
+              "Title": "DataPoint.cs",
+              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\DataPoint.cs",
+              "RelativeDocumentMoniker": "HdbscanWeb\\Models\\DataPoint.cs",
+              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Models\\DataPoint.cs",
+              "RelativeToolTip": "HdbscanWeb\\Models\\DataPoint.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:19:03.882Z",
-              "EditorCaption": "",
+              "WhenOpened": "2026-12-23T03:06:04.171Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Data\\Index.cshtml",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Data\\Index.cshtml",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Data\\Index.cshtml",
-              "RelativeToolTip": "HdbscanWeb\\Views\\Data\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-23T02:52:38.793Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "PythonRunner.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\PythonRunner.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Services\\PythonRunner.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\PythonRunner.cs",
-              "RelativeToolTip": "HdbscanWeb\\Services\\PythonRunner.cs",
-              "ViewState": "AgIAADwAAAAAAAAAAAAQwE4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:20:23.376Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 15,
               "Title": "ExperimentState.cs",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\ExperimentState.cs",
               "RelativeDocumentMoniker": "HdbscanWeb\\Services\\ExperimentState.cs",
@@ -279,26 +335,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T04:20:03.623Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "DatasetService.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\DatasetService.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Services\\DatasetService.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Services\\DatasetService.cs",
-              "RelativeToolTip": "HdbscanWeb\\Services\\DatasetService.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAuwEwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T03:13:01.872Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 16,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Home\\Index.cshtml",
@@ -307,12 +348,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-23T02:59:16.999Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 17,
               "Title": "Error.cshtml",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Shared\\Error.cshtml",
               "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Shared\\Error.cshtml",
@@ -321,12 +361,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-23T05:18:48.104Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 19,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Shared\\_Layout.cshtml",
@@ -335,26 +374,11 @@
               "ViewState": "AgIAACQAAAAAAAAAAAAAADYAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-23T02:43:53.726Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "site.css",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\css\\site.css",
-              "RelativeDocumentMoniker": "HdbscanWeb\\wwwroot\\css\\site.css",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\css\\site.css",
-              "RelativeToolTip": "HdbscanWeb\\wwwroot\\css\\site.css",
-              "ViewState": "AgIAAFsAAAAAAAAAAAAuwIEAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-12-23T03:05:28.894Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "favicon.ico - Icon [32x32, 32 bit, BMP]",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\favicon.ico",
               "RelativeDocumentMoniker": "HdbscanWeb\\wwwroot\\favicon.ico",
@@ -367,7 +391,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 18,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Program.cs",
               "RelativeDocumentMoniker": "HdbscanWeb\\Program.cs",
@@ -376,26 +400,11 @@
               "ViewState": "AgIAAAQAAAAAAAAAAAAYwCkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T03:16:28.548Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "DataController.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\DataController.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Controllers\\DataController.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\DataController.cs",
-              "RelativeToolTip": "HdbscanWeb\\Controllers\\DataController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T02:47:25.672Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "site.js",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\wwwroot\\js\\site.js",
               "RelativeDocumentMoniker": "HdbscanWeb\\wwwroot\\js\\site.js",
@@ -404,26 +413,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-23T04:41:01.083Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 21,
-              "Title": "RunController.cs",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\RunController.cs",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Controllers\\RunController.cs",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\RunController.cs",
-              "RelativeToolTip": "HdbscanWeb\\Controllers\\RunController.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAAwDcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T02:55:46.214Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "HdbscanWeb\\Controllers\\HomeController.cs",
@@ -432,21 +426,6 @@
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:42:39.194Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Run\\Index.cshtml",
-              "RelativeDocumentMoniker": "HdbscanWeb\\Views\\Run\\Index.cshtml",
-              "ToolTip": "D:\\Github\\project-HDBSCAN-Web\\HdbscanWeb\\HdbscanWeb\\Views\\Run\\Index.cshtml",
-              "RelativeToolTip": "HdbscanWeb\\Views\\Run\\Index.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAADcAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-23T03:02:04.032Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -460,7 +439,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJIBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-23T04:41:18.693Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -474,7 +452,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-12-23T04:20:56.473Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -488,7 +465,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-12-23T04:07:58.513Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -502,7 +478,6 @@
               "ViewState": "AgIAAAwAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
               "WhenOpened": "2026-12-23T03:56:31.154Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {

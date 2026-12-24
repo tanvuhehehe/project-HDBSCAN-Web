@@ -1,7 +1,113 @@
 ﻿@model List<DataPoint>
 @{
     ViewData["Title"] = "Quản lý dữ liệu";
+    var chartPoints = Model.Select(q => new { id = q.PointId, x = q.X, y = q.Y }).ToList();
 }
 
-<h1>Quản lý tập dữ liệu</h1>
-<p>Số điểm hiện tại: <b>@Model.Count</b></p>
+<h1 class="h3 mb-3">Quản lý tập dữ liệu</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="row g-3">
+    @* ===== Bảng dữ liệu: sửa trực tiếp trên từng dòng ===== *@
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h6 mb-0">Danh sách điểm dữ liệu (@Model.Count điểm)</h2>
+                    <span class="text-muted small">Sửa X, Y rồi bấm Lưu</span>
+                </div>
+                <div class="table-scroll border rounded">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width:80px">PointID</th>
+                                <th>X</th>
+                                <th>Y</th>
+                                <th style="width:140px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model)
+                            {
+                                <tr id="row-@p.PointId">
+                                    <td>@p.PointId</td>
+                                    <td>
+                                        <input class="form-control form-control-sm" type="number" step="any"
+                                               name="x" value="@Fmt.Raw(p.X)" form="upd-@p.PointId" required />
+                                    </td>
+                                    <td>
+                                        <input class="form-control form-control-sm" type="number" step="any"
+                                               name="y" value="@Fmt.Raw(p.Y)" form="upd-@p.PointId" required />
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <form id="upd-@p.PointId" asp-controller="Data" asp-action="Update" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@p.PointId" />
+                                            <button type="submit" class="btn btn-sm btn-brand">Lưu</button>
+                                        </form>
+                                        <form asp-controller="Data" asp-action="Delete" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@p.PointId" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* ===== Cột phải: thêm điểm, khôi phục, biểu đồ ===== *@
+    <div class="col-lg-5">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h6">Thêm điểm mới</h2>
+                <form asp-controller="Data" asp-action="Add" method="post">
+                    <div class="row g-2">
+                        <div class="col">
+                            <label class="form-label" for="newX">X</label>
+                            <input class="form-control" type="number" step="any" id="newX" name="x" required />
+                        </div>
+                        <div class="col">
+                            <label class="form-label" for="newY">Y</label>
+                            <input class="form-control" type="number" step="any" id="newY" name="y" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-brand w-100 mt-3">Thêm điểm</button>
+                </form>
+            </div>
+        </div>
+
+        <form asp-controller="Data" asp-action="Reset" method="post" class="mb-3"
+              onsubmit="return confirm('Khôi phục dataset mẫu? Mọi thay đổi hiện tại sẽ mất.');">
+            <button type="submit" class="btn btn-outline-danger w-100">Khôi phục dataset ban đầu</button>
+        </form>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h6">Phân bố dữ liệu</h2>
+                <canvas id="dataChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a class="btn btn-brand" asp-controller="Run" asp-action="Index">Tiếp theo: Thực thi thuật toán</a>
+</div>
+
+@section Scripts {
+    <script>
+        var dataPoints = @Json.Serialize(chartPoints);
+        drawDataPoints('dataChart', dataPoints);
+    </script>
+}

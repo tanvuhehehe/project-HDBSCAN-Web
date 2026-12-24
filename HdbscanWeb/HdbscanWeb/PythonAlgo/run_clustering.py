@@ -58,6 +58,43 @@ def summarize(name, params, df, labels, elapsed_ms):
     }
 
 
+def quick_summary(labels, elapsed_ms):
+    """Tóm tắt gọn một lần chạy (dùng cho phần quét nhiều mức mpts)."""
+    labels = np.asarray(labels)
+    n = len(labels)
+    n_noise = int((labels == -1).sum())
+    return {
+        "n_clusters": int(len(set(labels.tolist()) - {-1})),
+        "n_noise": n_noise,
+        "noise_ratio": n_noise / n,
+        "clustered_ratio": (n - n_noise) / n,
+        "time_ms": elapsed_ms,
+    }
+
+
+def run_sweep(coords, h, d, values):
+    """Chạy cả hai thuật toán ở NHIỀU mức mpts.
+    HDBSCAN: min_samples = mpts (min_cluster_size, metric, cách chọn cụm giữ nguyên như cấu hình).
+    DBSCAN : min_samples = mpts (eps, metric giữ nguyên như cấu hình)."""
+    arr = np.array(coords)
+    rows = []
+    for m in values:
+        m = int(m)
+        if m < 2 or m > len(coords):
+            continue
+        t0 = time.perf_counter()
+        res = hdbscan_star(coords, mpts=m, min_cluster_size=int(h["min_cluster_size"]),
+                           dist=DIST[h["metric"]], cluster_selection_method=h["cluster_selection_method"])
+        t_h = (time.perf_counter() - t0) * 1000
+        t0 = time.perf_counter()
+        d_lab = DBSCAN(eps=float(d["eps"]), min_samples=m, metric=d["metric"]).fit_predict(arr)
+        t_d = (time.perf_counter() - t0) * 1000
+        rows.append({"mpts": m,
+                     "hdbscan": quick_summary(res["labels"], t_h),
+                     "dbscan": quick_summary(d_lab, t_d)})
+    return rows
+
+
 def align_labels(ref, other):
     """Đánh số lại nhãn của 'other' cho khớp với 'ref' (cụm trùng nhiều điểm nhất lấy cùng số),
     để hai biểu đồ dùng màu nhất quán. Chỉ đổi tên nhãn, không đổi kết quả phân cụm."""
@@ -101,7 +138,8 @@ def main():
     if h["min_samples"] > len(df):
         raise ValueError(f"HDBSCAN: min_samples ({h['min_samples']}) lớn hơn số điểm ({len(df)}).")
     t0 = time.perf_counter()
-    res = hdbscan_star(coords, mpts=int(h["min_samples"]), min_cluster_size=int(h["min_cluster_size"]), dist=DIST[h["metric"]])
+    res = hdbscan_star(coords, mpts=int(h["min_samples"]), min_cluster_size=int(h["min_cluster_size"]),
+                       dist=DIST[h["metric"]], cluster_selection_method=h["cluster_selection_method"])
     t_h = (time.perf_counter() - t0) * 1000
     h_labels = np.array(res["labels"])
 
@@ -115,17 +153,15 @@ def main():
     t_d = (time.perf_counter() - t0) * 1000
     d_labels = align_labels(h_labels, d_labels)
 
-   out = {
-    "ok": True,
-    "hdbscan": summarize("HDBSCAN", h, df, h_labels, t_h),
-    "dbscan": summarize("DBSCAN", d, df, d_labels, t_d),
-    "hierarchy": res["hierarchy"],
-    "core_distance": res["core"],
-    "mst": [
-        {"u": u, "v": v, "weight": w}
-        for u, v, w in res["mst"]
-    ],
+    out = {
+        "ok": True,
+        "hdbscan": summarize("HDBSCAN", h, df, h_labels, t_h),
+        "dbscan": summarize("DBSCAN", d, df, d_labels, t_d),
+        "sweep": [],
     }
+    sw = req.get("sweep")
+    if sw and sw.get("mpts_values"):
+        out["sweep"] = run_sweep(coords, h, d, list(sw["mpts_values"])[:40])
     print(json.dumps(out, ensure_ascii=False))
 
 

@@ -3,27 +3,34 @@ using System.Text.Json.Serialization;
 
 namespace HdbscanWeb.Models;
 
+// Các lớp này ánh xạ 1-1 với JSON mà run_clustering.py trả về.
+
 public class RunResponse
 {
     [JsonPropertyName("ok")] public bool Ok { get; set; }
     [JsonPropertyName("error")] public string? Error { get; set; }
     [JsonPropertyName("hdbscan")] public AlgoResult? Hdbscan { get; set; }
     [JsonPropertyName("dbscan")] public AlgoResult? Dbscan { get; set; }
-    // Dữ liệu cây phân cấp HDBSCAN*
-    [JsonPropertyName("hierarchy")] public List<HierarchyRow> Hierarchy { get; set; } = new();
-
+    [JsonPropertyName("sweep")] public List<SweepRow> Sweep { get; set; } = new List<SweepRow>();
 }
-public class MstEdge
+
+// Một dòng của phần quét mpts: kết quả của cả hai thuật toán ở một mức mpts
+public class SweepRow
 {
-    [JsonPropertyName("u")]
-    public int U { get; set; }
-
-    [JsonPropertyName("v")]
-    public int V { get; set; }
-
-    [JsonPropertyName("weight")]
-    public double Weight { get; set; }
+    [JsonPropertyName("mpts")] public int Mpts { get; set; }
+    [JsonPropertyName("hdbscan")] public SweepSide Hdbscan { get; set; } = new SweepSide();
+    [JsonPropertyName("dbscan")] public SweepSide Dbscan { get; set; } = new SweepSide();
 }
+
+public class SweepSide
+{
+    [JsonPropertyName("n_clusters")] public int NClusters { get; set; }
+    [JsonPropertyName("n_noise")] public int NNoise { get; set; }
+    [JsonPropertyName("noise_ratio")] public double NoiseRatio { get; set; }
+    [JsonPropertyName("clustered_ratio")] public double ClusteredRatio { get; set; }
+    [JsonPropertyName("time_ms")] public double TimeMs { get; set; }
+}
+
 public class AlgoResult
 {
     [JsonPropertyName("name")] public string Name { get; set; } = "";
@@ -60,29 +67,8 @@ public class ClusterStat
     [JsonPropertyName("max_y")] public double? MaxY { get; set; }
     [JsonPropertyName("std_x")] public double? StdX { get; set; }
     [JsonPropertyName("std_y")] public double? StdY { get; set; }
-    [JsonPropertyName("mst")]
-    public List<MstEdge> Mst { get; set; } = new();
 }
-public class HierarchyRow
-{
-    [JsonPropertyName("node")]
-    public int Node { get; set; }
 
-    [JsonPropertyName("eps")]
-    public double Eps { get; set; }
-
-    [JsonPropertyName("lam")]
-    public double Lam { get; set; }
-
-    [JsonPropertyName("child_sizes")]
-    public List<int> ChildSizes { get; set; } = new();
-
-    [JsonPropertyName("size")]
-    public int Size { get; set; }
-
-    [JsonPropertyName("points")]
-    public List<int> Points { get; set; } = new();
-}
 // Hàm định dạng số cho view
 public static class Fmt
 {
@@ -90,26 +76,14 @@ public static class Fmt
     {
         return v.HasValue ? v.Value.ToString("F" + digits, CultureInfo.InvariantCulture) : "-";
     }
+    // Giá trị đầy đủ độ chính xác, dùng cho ô nhập (không làm tròn khi sửa dữ liệu)
+    public static string Raw(double v)
+    {
+        return v.ToString("R", CultureInfo.InvariantCulture);
+    }
 
     public static string Pct(double ratio)
     {
         return (ratio * 100).ToString("F1", CultureInfo.InvariantCulture) + "%";
-    }
-    public class HierarchyRow
-    {
-        [JsonPropertyName("node")] public int Node { get; set; }
-        [JsonPropertyName("eps")] public double Eps { get; set; }
-        [JsonPropertyName("lam")] public double Lam { get; set; }
-        [JsonPropertyName("child_sizes")] public List<int> ChildSizes { get; set; } = new();
-        [JsonPropertyName("size")] public int Size { get; set; }
-        [JsonPropertyName("points")] public List<int> Points { get; set; } = new();
-        [JsonPropertyName("core_distance")]
-        public List<double> CoreDistance { get; set; } = new();
-    }
-    public class MstEdge
-    {
-        [JsonPropertyName("u")] public int U { get; set; }
-        [JsonPropertyName("v")] public int V { get; set; }
-        [JsonPropertyName("weight")] public double Weight { get; set; }
     }
 }

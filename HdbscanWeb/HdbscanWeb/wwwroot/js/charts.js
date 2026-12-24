@@ -400,3 +400,61 @@ function initEpsilonExplorer(sliderId, points, core, mst) {
     slider.addEventListener('input', update);
     update();
 }
+// Biểu đồ đường: một chỉ số của HDBSCAN và DBSCAN theo từng mức mpts
+// sweep: [{ mpts, hdbscan: {...}, dbscan: {...} }], field: 'n_clusters' hoặc 'n_noise'
+function drawSweep(canvasId, sweep, field, yTitle) {
+    new Chart(document.getElementById(canvasId), {
+        type: 'line',
+        data: {
+            labels: sweep.map(function (r) { return r.mpts; }),
+            datasets: [
+                {
+                    label: 'HDBSCAN',
+                    data: sweep.map(function (r) { return r.hdbscan[field]; }),
+                    borderColor: '#e8590c', backgroundColor: '#e8590c', tension: 0.2, pointRadius: 4
+                },
+                {
+                    label: 'DBSCAN',
+                    data: sweep.map(function (r) { return r.dbscan[field]; }),
+                    borderColor: '#1c7ed6', backgroundColor: '#1c7ed6', tension: 0.2, pointRadius: 4
+                }
+            ]
+        },
+        options: {
+            animation: false,
+            aspectRatio: 1.4,
+            scales: {
+                x: { title: { display: true, text: 'mpts (min_samples)' } },
+                y: { beginAtZero: true, title: { display: true, text: yTitle } }
+            }
+        }
+    });
+}
+// Scatter plot đơn sắc cho trang quản lý dữ liệu (chưa phân cụm)
+function drawDataPoints(canvasId, points) {
+    var data = points.map(function (p) { return { x: p.x, y: p.y, id: p.id }; });
+    var bounds = getBounds(points.length ? points : [{ x: 0, y: 0 }, { x: 1, y: 1 }]);
+    new Chart(document.getElementById(canvasId), {
+        type: 'scatter',
+        data: { datasets: [{ label: 'Điểm dữ liệu', data: data, backgroundColor: '#e8590c', pointRadius: 4 }] },
+        options: {
+            animation: false,
+            aspectRatio: 1.25,
+            scales: {
+                x: { min: bounds.minX, max: bounds.maxX, title: { display: true, text: 'X' } },
+                y: { min: bounds.minY, max: bounds.maxY, title: { display: true, text: 'Y' } }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function (ctx) {
+                            var r = ctx.raw;
+                            return 'PointID ' + r.id + ' (' + r.x + ', ' + r.y + ')';
+                        }
+                    }
+                }
+            }
+        }
+    });
+}

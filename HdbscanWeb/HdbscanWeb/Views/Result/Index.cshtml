@@ -1,5 +1,6 @@
 ﻿@model RunResponse
 @{
+   
     ViewData["Title"] = "Kết quả HDBSCAN";
     var h = Model.Hdbscan!;
     var d = Model.Dbscan!;
@@ -9,7 +10,7 @@
     Func<int, string> color = l => l < 0 ? "#adb5bd" : palette[l % palette.Length];
 
     int clusteredPct = (int)Math.Round(h.ClusteredRatio * 100);
-
+    var curMpts = h.Params.GetValueOrDefault("min_samples", "");
     // Tóm tắt gửi cho biểu đồ so sánh (tên thuộc tính viết đúng như JS đọc)
     var hSummary = new { n_clusters = h.NClusters, n_noise = h.NNoise, clustered_ratio = h.ClusteredRatio, noise_ratio = h.NoiseRatio };
     var dSummary = new { n_clusters = d.NClusters, n_noise = d.NNoise, clustered_ratio = d.ClusteredRatio, noise_ratio = d.NoiseRatio };
@@ -132,96 +133,8 @@
         </div>
     </div>
 </div>
-<h2 class="section-title">4. Cây phân cấp HDBSCAN*</h2>
-<div class="card mb-3">
-    <div class="card-body">
-        <h3 class="h6">Hierarchy Tree – quá trình hợp nhất các điểm dữ liệu</h3>
-        <p class="text-muted small">
-            Trục ngang: các điểm dữ liệu. Trục dọc: ngưỡng khoảng cách ε.
-        </p>
-        <canvas id="hHierarchy"></canvas>
-    </div>
-</div>
-<div class="card mb-3">
-    <div class="card-body">
-        <h3 class="h6">Khám phá phân cụm theo ngưỡng ε</h3>
-
-        <div class="d-flex justify-content-between mb-2">
-            <label for="epsilonSlider">Ngưỡng Epsilon</label>
-            <strong id="epsilonValue">0.00</strong>
-        </div>
-
-        <input type="range" id="epsilonSlider"
-               class="form-range" min="0" max="5"
-               step="0.01" value="0.60">
-
-        <div class="row g-3 mt-2">
-            <div class="col-md-4">
-                <div class="metric-box">
-                    <div class="value" id="epsilonClusters">0</div>
-                    Số cụm
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="metric-box">
-                    <div class="value" id="epsilonPoints">0</div>
-                    Điểm thuộc cụm
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="metric-box">
-                    <div class="value" id="epsilonNoise">0</div>
-                    Điểm nhiễu
-                </div>
-            </div>
-        </div>
-
-        <h3 class="h6 mt-4">Phân cụm tại ngưỡng ε đang chọn</h3>
-        <canvas id="epsilonScatter"></canvas>
-    </div>
-</div>
-
-<div class="card mb-3">
-    <div class="card-body">
-        <h3 class="h6">Khám phá phân cụm theo ngưỡng ε</h3>
-
-        <div class="d-flex justify-content-between mb-2">
-            <label for="epsilonSlider">Ngưỡng Epsilon</label>
-            <strong id="epsilonValue">0.00</strong>
-        </div>
-
-        <input type="range" id="epsilonSlider"
-               class="form-range" min="0" max="1"
-               step="0.01" value="0">
-
-        <div class="row g-3 mt-2">
-            <div class="col-md-4">
-                <div class="metric-box">
-                    <div class="value" id="epsilonClusters">0</div>
-                    Số cụm
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="metric-box">
-                    <div class="value" id="epsilonPoints">0</div>
-                    Điểm thuộc cụm
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="metric-box">
-                    <div class="value" id="epsilonNoise">0</div>
-                    Điểm nhiễu
-                </div>
-            </div>
-        </div>
-
-        <h3 class="h6 mt-4">Scatter Plot tại ngưỡng ε</h3>
-        <canvas id="epsilonScatter"></canvas>
-    </div>
-</div>
-
-@* ============ MỤC 5: SO SÁNH ============ *@
-<h2 class="section-title">5. So sánh HDBSCAN và DBSCAN</h2>
+@* ============ MỤC 4: SO SÁNH ============ *@
+<h2 class="section-title">4. So sánh HDBSCAN và DBSCAN</h2>
 <div class="row g-3 mb-3">
     <div class="col-lg-6">
         <div class="card h-100">
@@ -272,7 +185,66 @@
     Hai scatter plot dùng cùng bộ dữ liệu, cùng hệ tọa độ và cùng bảng màu. Nhãn cụm của DBSCAN được đánh số theo cụm HDBSCAN
     trùng nhiều điểm nhất để màu dễ đối chiếu (chỉ đổi tên nhãn, không đổi kết quả).
 </p>
-
+<h3 class="h5 mt-4">So sánh qua nhiều mức mpts</h3>
+<p class="text-muted small">
+    Mỗi mức mpts (min_samples) là một lần chạy riêng của cả hai thuật toán. HDBSCAN giữ nguyên min_cluster_size,
+    DBSCAN giữ nguyên eps = @d.Params.GetValueOrDefault("eps", ""). Dòng tô vàng là mức mpts của lần chạy chính.
+</p>
+@if (Model.Sweep.Count > 0)
+{
+    <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="h6">Số cụm tìm được theo mpts</h3>
+                    <canvas id="sweepClusters"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="h6">Số điểm Noise theo mpts</h3>
+                    <canvas id="sweepNoise"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h6">Bảng kết quả theo từng mức mpts</h3>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>mpts</th>
+                            <th>HDBSCAN: số cụm</th>
+                            <th>HDBSCAN: nhiễu</th>
+                            <th>DBSCAN: số cụm</th>
+                            <th>DBSCAN: nhiễu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.Sweep)
+                        {
+                            <tr class="@(row.Mpts.ToString() == curMpts ? "table-warning" : "")">
+                                <td>@row.Mpts</td>
+                                <td>@row.Hdbscan.NClusters</td>
+                                <td>@row.Hdbscan.NNoise (@Fmt.Pct(row.Hdbscan.NoiseRatio))</td>
+                                <td>@row.Dbscan.NClusters</td>
+                                <td>@row.Dbscan.NNoise (@Fmt.Pct(row.Dbscan.NoiseRatio))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-secondary">Chưa có dữ liệu quét mpts. Hãy chạy lại ở trang Thực thi.</div>
+}
 @section Scripts {
     <script>
         var hPoints = @Json.Serialize(h.Points);
@@ -280,21 +252,22 @@
         var hStats = @Json.Serialize(h.ClusterStats);
         var hSummary = @Json.Serialize(hSummary);
         var dSummary = @Json.Serialize(dSummary);
+        var sweep = @Json.Serialize(Model.Sweep);
         var bounds = getBounds(hPoints);
-        var hierarchy = @Json.Serialize(Model.Hierarchy);
-        var coreDistance = @Json.Serialize(Model.CoreDistance);
-        var hierarchy = @Json.Serialize(Model.Hierarchy);
-        var coreDistance = @Json.Serialize(Model.CoreDistance);
-        var mst = @Json.Serialize(Model.Mst);
+
         // Mục 3
         drawScatter('hScatter', hPoints, bounds);
         drawBar('hBar', hStats);
-        drawHierarchy('hHierarchy', hierarchy);
 
-        // Mục 5
+        // Mục 4
         drawCompare('cmpChart', hSummary, dSummary);
         drawScatter('cmpH', hPoints, bounds);
         drawScatter('cmpD', dPoints, bounds);
 
+        // So sánh qua nhiều mức mpts
+        if (sweep.length > 0) {
+            drawSweep('sweepClusters', sweep, 'n_clusters', 'Số cụm tìm được');
+            drawSweep('sweepNoise', sweep, 'n_noise', 'Số điểm Noise');
+        }
     </script>
 }

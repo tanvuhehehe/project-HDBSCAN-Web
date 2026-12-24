@@ -94,7 +94,7 @@ def kruskal_mst(M):
             break
     return edges, log, len(cand)
 
- 
+
 # ------------------------------------------------------------------ Bước 5
 class Node:
     """Nút của phân cấp liên kết đơn. Nút có thể có nhiều hơn 2 con
@@ -271,6 +271,27 @@ def select_eom(clusters, allow_single_cluster=False):
     return selected, best, log
 
 
+def select_leaf(clusters, allow_single_cluster=False):
+    """Chọn toàn bộ cụm lá của condensed tree (cho ra nhiều cụm nhỏ, mịn hơn EOM)."""
+    m = len(clusters)
+    selected = [not C["children"] for C in clusters]
+    best = [0.0] * m
+    log = []
+    for c in range(m - 1, -1, -1):
+        C = clusters[c]
+        if not C["children"]:
+            best[c] = C["stability"]
+            log.append(dict(cluster=c, S=C["stability"], child_sum=None, best=best[c], decision="Lá: được chọn"))
+        else:
+            best[c] = sum(best[k] for k in C["children"])
+            log.append(dict(cluster=c, S=C["stability"], child_sum=best[c], best=best[c],
+                            decision="Cụm trong: không chọn (phương pháp leaf)"))
+    if not clusters[0]["children"] and not allow_single_cluster:
+        selected[0] = False
+    log.reverse()
+    return selected, best, log
+
+
 # ------------------------------------------------------------------ Bước 9
 def label_points(clusters, point_info, selected, include_fallen=True):
     """include_fallen=True : điểm rơi khỏi cụm được chọn vẫn mang nhãn cụm đó.
@@ -317,7 +338,7 @@ def probabilities_and_glosh(clusters, point_info, labels, sel_ids):
 
 # ------------------------------------------------------------------ Hàm chính
 def hdbscan_star(X, mpts=4, min_cluster_size=None, allow_single_cluster=False,
-                 include_fallen=True, dist=euclid):
+                 include_fallen=True, dist=euclid, cluster_selection_method="eom"):
     n = len(X)
     mcl = min_cluster_size if min_cluster_size is not None else mpts
     if not (2 <= mpts <= n):
@@ -333,7 +354,10 @@ def hdbscan_star(X, mpts=4, min_cluster_size=None, allow_single_cluster=False,
     nodes, root = single_linkage(n, mst)
     h_rows = hierarchy_rows(nodes, n)
     clusters, point_info, tree_log = condense(nodes, root, n, mcl)
-    selected, best, eom_log = select_eom(clusters, allow_single_cluster)
+    if cluster_selection_method == "leaf":
+        selected, best, eom_log = select_leaf(clusters, allow_single_cluster)
+    else:
+        selected, best, eom_log = select_eom(clusters, allow_single_cluster)
     labels, sel_ids, owner = label_points(clusters, point_info, selected, include_fallen)
     probs, glosh, lam_max_used = probabilities_and_glosh(clusters, point_info, labels, sel_ids)
 

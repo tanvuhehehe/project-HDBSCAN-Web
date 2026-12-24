@@ -30,4 +30,17 @@ public class RunViewModel
 {
     public HdbscanConfig Hdbscan { get; set; } = new HdbscanConfig();
     public DbscanConfig Dbscan { get; set; } = new DbscanConfig();
+    public SweepConfig Sweep { get; set; } = new SweepConfig();
+}
+// Dải giá trị mpts (min_samples) để quét và so sánh hai thuật toán
+public class SweepConfig
+{
+    [Range(2, 100, ErrorMessage = "mpts bắt đầu phải từ 2 đến 100.")]
+    public int From { get; set; } = 3;
+
+    [Range(2, 100, ErrorMessage = "mpts kết thúc phải từ 2 đến 100.")]
+    public int To { get; set; } = 15;
+
+    [Range(1, 20, ErrorMessage = "Bước nhảy phải từ 1 đến 20.")]
+    public int Step { get; set; } = 1;
 }

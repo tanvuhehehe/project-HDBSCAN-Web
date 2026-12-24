@@ -51,6 +51,28 @@
             <option value="chebyshev">chebyshev</option>
         </select>
     </p>
-
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">Quét nhiều mức mpts (để so sánh)</h2>
+            <p class="text-muted small">
+                Ngoài lần chạy chính ở trên, hệ thống chạy thêm cả hai thuật toán ở nhiều mức mpts (min_samples).
+                Các tham số khác giữ nguyên như cấu hình bên trên.
+            </p>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label" asp-for="Sweep.From">mpts bắt đầu</label>
+                    <input class="form-control" type="number" asp-for="Sweep.From" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" asp-for="Sweep.To">mpts kết thúc</label>
+                    <input class="form-control" type="number" asp-for="Sweep.To" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" asp-for="Sweep.Step">Bước nhảy</label>
+                    <input class="form-control" type="number" asp-for="Sweep.Step" />
+                </div>
+            </div>
+        </div>
+    </div>
     <button type="submit">Chạy HDBSCAN và DBSCAN</button>
 </form>

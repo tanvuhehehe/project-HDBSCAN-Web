@@ -128,3 +128,15 @@ body {
 .table-hover tbody tr:hover {
     background-color: #fff9f2;
 }
+/* Bảng cuộn có tiêu đề dính */
+.table-scroll {
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+    .table-scroll thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: #fff4e6;
+    }

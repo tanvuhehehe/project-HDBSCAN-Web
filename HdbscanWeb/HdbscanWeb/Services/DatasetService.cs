@@ -48,15 +48,27 @@ namespace HdbscanWeb.Services
             get { lock (_lock) { return _points.Count; } }
         }
 
-        public void Add(double x, double y)
+        public int Add(double x, double y)
         {
             lock (_lock)
             {
                 int newId = _points.Count == 0 ? 1 : _points.Max(p => p.PointId) + 1;
                 _points.Add(new DataPoint { PointId = newId, X = x, Y = y });
+                return newId;
             }
         }
 
+        public bool Update(int pointId, double x, double y)
+        {
+            lock (_lock)
+            {
+                var point = _points.FirstOrDefault(p => p.PointId == pointId);
+                if (point == null) return false;
+                point.X = x;
+                point.Y = y;
+                return true;
+            }
+        }
         public bool Delete(int pointId)
         {
             lock (_lock)
